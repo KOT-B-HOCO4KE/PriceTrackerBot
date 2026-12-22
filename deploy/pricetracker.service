@@ -1,0 +1,30 @@
+[Unit]
+Description=Price Tracker Telegram Bot
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=pricetracker
+Group=pricetracker
+WorkingDirectory=/opt/pricetracker
+EnvironmentFile=/opt/pricetracker/.env
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONIOENCODING=utf-8
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/opt/pricetracker/.venv/bin/python /opt/pricetracker/run.py
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+KillSignal=SIGINT
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/pricetracker/data
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+SyslogIdentifier=pricetracker
+
+[Install]
+WantedBy=multi-user.target

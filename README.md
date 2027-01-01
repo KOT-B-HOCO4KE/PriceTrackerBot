@@ -222,8 +222,15 @@ sqlite3 /path/to/old/pricetracker.db ".backup 'data/pricetracker.db'"
 ```bash
 cd /path/к/проекту
 git pull
-sudo bash deploy/install_linux.sh
+sudo bash deploy/update_linux.sh
 ```
+
+Скрипт `update_linux.sh` останавливает сервис, делает резервную копию базы в
+`/var/backups/pricetracker` (хранятся последние 10 копий), копирует код в
+`/opt/pricetracker`, обновляет зависимости (только если изменился
+`requirements.txt`), сохраняет `.env`, `data/` и `.venv` и запускает сервис
+обратно. Для полной переустановки по-прежнему подходит
+`sudo bash deploy/install_linux.sh`.
 
 Резервная копия:
 
